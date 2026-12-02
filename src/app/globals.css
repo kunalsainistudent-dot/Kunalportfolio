@@ -29,8 +29,9 @@ body {
   background-color: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-family);
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
@@ -97,6 +98,11 @@ body {
   box-shadow: 0 16px 40px var(--color-accent-glow);
 }
 
+.pulse-card > :not(.pulse-card-glow) {
+  position: relative;
+  z-index: 2;
+}
+
 /* Cursor-following glow overlay */
 .pulse-card-glow {
   pointer-events: none;
@@ -113,16 +119,15 @@ body {
   opacity: 1;
 }
 
-/* Three-Tier Pricing Highlight (Middle Tier highlighted & tagged) */
+/* Three-Tier Pricing Highlight (Middle Tier highlighted & tagged — aligned evenly in grid) */
 .pulse-tier-featured {
-  border: 2px solid var(--color-accent-border-40);
+  border: 2px solid var(--color-accent);
   background-color: var(--color-card-surface);
-  box-shadow: 0 20px 50px var(--color-accent-glow);
-  transform: translateY(-4px);
+  box-shadow: 0 18px 46px var(--color-accent-glow);
 }
 
 .pulse-tier-featured:hover {
-  transform: translateY(-10px);
+  transform: translateY(-6px);
   border-color: var(--color-accent);
 }
 
@@ -185,6 +190,95 @@ body {
   transform: scaleX(1);
 }
 
+/* Editorial Eyebrow with 24px horizontal accent bar (Inspired by Kalam portfolio) */
+.editorial-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.editorial-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 1.5px;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.editorial-eyebrow-centered {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.editorial-eyebrow-centered::before,
+.editorial-eyebrow-centered::after {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 1.5px;
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* Editorial tight-tracked headline & italic orange accent */
+.editorial-heading {
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.editorial-em {
+  font-style: italic;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* Section Bottom Divider Rule */
+.editorial-section-header {
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+
+@media (min-width: 640px) {
+  .editorial-section-header {
+    padding-bottom: 1.75rem;
+    margin-bottom: 3rem;
+  }
+}
+
+/* Smooth infinite marquee strip (Transform only) */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
 /* Respect prefers-reduced-motion:
    Disable loops, set animations/transitions to zero, show final states
 */
@@ -219,6 +313,11 @@ body {
   .how-it-works-line {
     transform: scaleX(1) !important;
     transition: none !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
   }
 }
 

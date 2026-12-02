@@ -14,7 +14,7 @@ export default function MobileStickyCTA() {
   return (
     <aside
       aria-label="Mobile Quick Actions"
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--color-card-surface)]/95 backdrop-blur-xl border-t border-[var(--color-border-hairline)] py-2.5 px-4 shadow-[0_-4px_25px_rgba(0,0,0,0.5)]"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--color-card-surface)]/95 backdrop-blur-xl border-t border-[var(--color-border-hairline)] pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] px-4 shadow-[0_-4px_25px_rgba(0,0,0,0.5)]"
     >
       <div className="max-w-md mx-auto flex items-center gap-2.5">
         <a

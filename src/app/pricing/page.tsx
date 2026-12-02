@@ -15,30 +15,32 @@ import {
 } from "@/data/pricingData";
 import {
   CircleCheckBig,
-  Sparkles,
   ArrowRight,
   ShieldCheck,
   CreditCard,
   HelpCircle,
   FileText,
   Clock,
-  Zap,
+  ChevronDown,
 } from "lucide-react";
 
 /**
- * Pulse Three-Tier Pricing Architecture
- * - Feature cards with 6px lift, 40% accent border, cursor-following glow (18% orange)
- * - Three-tier pricing with middle tier highlighted and tagged
- * - Responsive: Under 960px cards go to 1 column
+ * Organized & Scannable Rate Card Page
+ * - Grouped cleanly into symmetrical sections:
+ *   01 · Monthly Retainers (3 tiers, middle highlighted)
+ *   02 · AI Growth Systems & Consultation (3 items, middle highlighted)
+ *   03 · Funnel & Ads Audits (2x2 grid, Funnel X-Ray highlighted)
+ * - Compact 3-deliverable initial view with "+ Show all deliverables" toggle
+ *   so cards stay uniform in height with zero internal empty gaps
+ * - Collapsible Terms & FAQ accordions to minimize visual clutter
  * - Pure brand.css variables (0 hardcoded hex colors)
- * - Retains all services, pricing, rate card, 10% token deposit, and Razorpay details
  */
 
 const CATEGORIES = [
   { id: "all", label: "All Services" },
-  { id: "audits", label: "Funnel & Ads Audits" },
-  { id: "ai-systems", label: "AI-Integrated Systems" },
   { id: "retainers", label: "Monthly Retainers" },
+  { id: "ai-systems", label: "AI Systems" },
+  { id: "audits", label: "Funnel & Ads Audits" },
   { id: "consultation", label: "1-on-1 Consultation" },
 ];
 
@@ -61,83 +63,208 @@ const FAQS = [
   },
 ];
 
+function ServicePricingCard({
+  service,
+  paymentPreference,
+  onBook,
+  index,
+}: {
+  service: ServiceItem;
+  paymentPreference: "deposit" | "full";
+  onBook: (service: ServiceItem) => void;
+  index: number;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const depositAmount = Math.round(service.basePrice * 0.1);
+  const isFeatured = Boolean(
+    service.highlight ||
+      service.badge ||
+      service.id.includes("growth") ||
+      service.id.includes("xray")
+  );
+
+  const hasExtra = service.deliverables.length > 3;
+  const visibleDeliverables = expanded
+    ? service.deliverables
+    : service.deliverables.slice(0, 3);
+
+  return (
+    <ScrollReveal
+      stagger={((index % 3) + 1) as 1 | 2 | 3}
+      className="h-full"
+    >
+      <PulseCard
+        highlight={isFeatured}
+        className="p-5 sm:p-6 flex flex-col justify-between gap-4 h-full"
+      >
+        <div>
+          {/* Top Tag & Featured Badge Row */}
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span className="font-mono text-[10px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider bg-[var(--color-bg)] px-2.5 py-1 rounded-full border border-[var(--color-border)]">
+              {service.typicalEngagement || "Standard Engagement"}
+            </span>
+            {isFeatured && (
+              <span className="bg-[var(--color-accent)] text-[var(--color-bg)] text-[10px] font-['Inter'] font-extrabold uppercase tracking-wider py-1 px-2.5 rounded-full">
+                {service.badge || "Most Popular"}
+              </span>
+            )}
+          </div>
+
+          <h3 className="font-['Inter'] text-lg font-extrabold text-[var(--color-text)] mb-1.5 leading-snug">
+            {service.title}
+          </h3>
+
+          {/* Price Block */}
+          <div className="mb-3.5 pb-3.5 border-b border-[var(--color-border-hairline)]">
+            <div className="flex flex-wrap items-baseline gap-2">
+              <span className="font-['Inter'] text-2xl sm:text-3xl font-extrabold text-[var(--color-text)]">
+                {paymentPreference === "deposit"
+                  ? `₹${depositAmount.toLocaleString("en-IN")}`
+                  : service.priceDisplay}
+              </span>
+              <span className="font-['Inter'] text-[11px] font-bold text-[var(--color-accent)]">
+                {paymentPreference === "deposit"
+                  ? `(10% deposit • Full: ${service.priceDisplay})`
+                  : service.billingPeriod && service.billingPeriod !== "one-time"
+                  ? service.billingPeriod
+                  : "(Full Price)"}
+              </span>
+            </div>
+            <p className="font-['Inter'] text-xs text-[var(--color-text-secondary)] mt-2 leading-relaxed line-clamp-2">
+              {service.description}
+            </p>
+          </div>
+
+          {/* Concise Deliverables (3 by default, expandable for full list) */}
+          <div>
+            <ul className="flex flex-col gap-2 font-['Inter'] text-xs text-[var(--color-text-secondary)]">
+              {visibleDeliverables.map((del, dIdx) => (
+                <li key={dIdx} className="flex items-start gap-2">
+                  <CircleCheckBig className="w-3.5 h-3.5 mt-0.5 text-[var(--color-accent)] shrink-0" />
+                  <span className="leading-snug">{del}</span>
+                </li>
+              ))}
+            </ul>
+
+            {hasExtra && (
+              <button
+                type="button"
+                onClick={() => setExpanded((v) => !v)}
+                className="mt-2.5 text-[11px] font-mono font-bold text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] inline-flex items-center gap-1 cursor-pointer"
+              >
+                <span>
+                  {expanded
+                    ? "Show less"
+                    : `+ ${service.deliverables.length - 3} more deliverables`}
+                </span>
+                <ChevronDown
+                  className={`w-3 h-3 transition-transform ${
+                    expanded ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Footer CTA */}
+        <div className="pt-3 border-t border-[var(--color-border-hairline)]">
+          <button
+            onClick={() => onBook(service)}
+            className="w-full py-3 px-4 rounded-xl font-['Inter'] text-xs sm:text-sm font-bold text-[var(--color-bg)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] active:scale-[0.98] transition-all shadow-[0_4px_16px_var(--color-accent-glow)] flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>
+              {paymentPreference === "deposit"
+                ? `Book 10% Deposit (₹${depositAmount.toLocaleString("en-IN")})`
+                : `Book Now (${service.priceDisplay})`}
+            </span>
+            <ArrowRight className="w-4 h-4 stroke-[2.5] shrink-0" />
+          </button>
+        </div>
+      </PulseCard>
+    </ScrollReveal>
+  );
+}
+
 export default function PricingPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [paymentPreference, setPaymentPreference] = useState<"deposit" | "full">("deposit");
-
-  const filteredServices =
-    selectedCategory === "all"
-      ? PRICING_SERVICES
-      : PRICING_SERVICES.filter((s) => s.category === selectedCategory);
+  const [showTerms, setShowTerms] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const handleOpenBooking = (service: ServiceItem) => {
     setSelectedService(service);
     setIsModalOpen(true);
   };
 
+  const retainerServices = PRICING_SERVICES.filter((s) => s.category === "retainers");
+  const aiAndConsultServices = PRICING_SERVICES.filter(
+    (s) => s.category === "consultation" || s.category === "ai-systems"
+  );
+  const auditServices = PRICING_SERVICES.filter((s) => s.category === "audits");
+  const aiOnlyServices = PRICING_SERVICES.filter((s) => s.category === "ai-systems");
+  const consultationServices = PRICING_SERVICES.filter(
+    (s) => s.category === "consultation"
+  );
+
   return (
-    <div className="relative min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] flex flex-col overflow-x-hidden">
-      {/* Background Ambient Luminescence at 18% opacity */}
+    <div className="relative min-h-screen bg-[var(--color-bg)] text-[var(--color-text)] flex flex-col overflow-x-clip">
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-[var(--color-accent)] opacity-[0.18] blur-[150px]" />
         <div className="absolute top-1/3 -right-40 w-96 h-96 rounded-full bg-[var(--color-accent)] opacity-[0.10] blur-[140px]" />
-        <div className="absolute bottom-1/4 -left-40 w-96 h-96 rounded-full bg-[var(--color-card-surface)] opacity-[0.50] blur-[160px]" />
       </div>
 
       <Navbar />
 
-      <main className="relative z-10 w-full flex-1 pt-12 sm:pt-20 pb-24">
-        {/* HERO SECTION */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 text-center mb-12 sm:mb-16">
+      <main className="relative z-10 w-full flex-1 pt-8 sm:pt-14 pb-16 sm:pb-24">
+        {/* HERO */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 text-center mb-8 sm:mb-10">
           <ScrollReveal>
-            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[var(--color-card-surface)] border-2 border-[var(--color-accent)] text-[var(--color-text)] font-['Inter'] text-xs font-bold uppercase tracking-wider mb-5 shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-[var(--color-accent)]" />
-              OFFICIAL RATE CARD &bull; TRANSPARENT PRICING
-            </div>
+            <span className="editorial-eyebrow-centered mb-3">
+              Official Rate Card
+            </span>
           </ScrollReveal>
 
           <ScrollReveal stagger={1}>
-            <h1 className="font-['Inter'] text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[var(--color-text)] max-w-4xl mx-auto leading-[1.08] mb-6">
-              EMPIRICAL ACQUISITION. <br className="hidden sm:inline" />
-              <span className="text-[var(--color-accent)]">ZERO FLUFF PRICING.</span>
+            <h1 className="font-['Inter'] editorial-heading text-[32px] min-[390px]:text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[var(--color-text)] max-w-4xl mx-auto mb-3 sm:mb-4">
+              EMPIRICAL ACQUISITION.{" "}
+              <span className="editorial-em block sm:inline">ZERO FLUFF PRICING.</span>
             </h1>
           </ScrollReveal>
 
           <ScrollReveal stagger={2}>
-            <p className="font-['Inter'] text-base sm:text-lg font-medium text-[var(--color-text-secondary)] max-w-2xl mx-auto leading-relaxed mb-8">
-              From forensic funnel leak diagnosis and autonomous AI lead systems to high-scale paid media management across Meta and Google Ads.
+            <p className="font-['Inter'] text-sm sm:text-base font-medium text-[var(--color-text-secondary)] max-w-xl mx-auto mb-6">
+              Reserve any audit, AI system, or monthly retainer with a 10% deposit or full checkout via Razorpay.
             </p>
           </ScrollReveal>
 
-          {/* Payment Guarantee Notice */}
+          {/* Compact Trust Pill */}
           <ScrollReveal stagger={3}>
-            <div className="inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-3 px-6 sm:px-8 rounded-full bg-[var(--color-card-surface)] border border-[var(--color-border)] shadow-xs text-xs font-['Inter'] text-[var(--color-text)] font-bold">
-              <div className="flex items-center gap-1.5">
-                <CreditCard className="w-4 h-4 text-[var(--color-accent)]" />
-                <span>Razorpay Verified Gateway</span>
-              </div>
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] hidden sm:inline-block"></span>
-              <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[var(--color-accent)]" />
-                <span>10% Token Deposit Option Available</span>
-              </div>
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] hidden sm:inline-block"></span>
-              <div className="flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-[var(--color-accent)]" />
-                <span>Direct Founder Execution</span>
-              </div>
+            <div className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 py-2.5 px-5 rounded-2xl sm:rounded-full bg-[var(--color-card-surface)] border border-[var(--color-border)] text-xs font-['Inter'] text-[var(--color-text)] font-bold">
+              <span className="flex items-center gap-1.5">
+                <CreditCard className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                Razorpay Verified
+              </span>
+              <span className="flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                10% Token Deposit
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[var(--color-accent)]" />
+                Direct Founder Execution
+              </span>
             </div>
           </ScrollReveal>
         </section>
 
-        {/* PRICING TOGGLE BANNER */}
-        <section className="max-w-md mx-auto px-4 mb-10">
-          <div className="p-1.5 rounded-full bg-[var(--color-card-surface)] border border-[var(--color-border)] shadow-xs flex items-center justify-between text-xs font-['Inter'] font-bold">
+        {/* CONTROLS: DEPOSIT TOGGLE + CATEGORY PILLS */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-10 sm:mb-12 space-y-5">
+          <div className="max-w-sm mx-auto p-1 rounded-full bg-[var(--color-card-surface)] border border-[var(--color-border)] flex items-center text-xs font-['Inter'] font-bold">
             <button
               onClick={() => setPaymentPreference("deposit")}
-              className={`flex-1 py-2 px-3 rounded-full transition-all duration-200 ${
+              className={`flex-1 py-2 px-3 rounded-full transition-all cursor-pointer ${
                 paymentPreference === "deposit"
                   ? "bg-[var(--color-accent)] text-[var(--color-bg)] shadow-[0_4px_16px_var(--color-accent-glow)]"
                   : "text-[var(--color-text-secondary)] hover:text-[var(--color-text)]"
@@ -147,7 +274,7 @@ export default function PricingPage() {
             </button>
             <button
               onClick={() => setPaymentPreference("full")}
-              className={`flex-1 py-2 px-3 rounded-full transition-all duration-200 ${
+              className={`flex-1 py-2 px-3 rounded-full transition-all cursor-pointer ${
                 paymentPreference === "full"
                   ? "bg-[var(--color-accent)] text-[var(--color-bg)] shadow-[0_4px_16px_var(--color-accent-glow)]"
                   : "text-[var(--color-text-secondary)] hover:text-[var(--color-text)]"
@@ -156,18 +283,15 @@ export default function PricingPage() {
               100% Full Upfront
             </button>
           </div>
-        </section>
 
-        {/* CATEGORY SELECTOR TABS */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-12">
           <div className="flex flex-wrap items-center justify-center gap-2">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-5 py-2 rounded-full font-['Inter'] text-xs sm:text-sm font-bold transition-all duration-200 border ${
+                className={`px-4 py-1.5 rounded-full font-['Inter'] text-xs font-bold transition-all border cursor-pointer ${
                   selectedCategory === cat.id
-                    ? "bg-[var(--color-accent)] text-[var(--color-bg)] border-[var(--color-accent)] shadow-xs"
+                    ? "bg-[var(--color-accent)] text-[var(--color-bg)] border-[var(--color-accent)]"
                     : "bg-[var(--color-card-surface)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-accent-border-40)] hover:text-[var(--color-text)]"
                 }`}
               >
@@ -177,152 +301,160 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* THREE-TIER PRICING SERVICES CATALOG (Pulse Three-Tier Specification)
-            - Responsive: under 960px 1 column, min-[960px]:grid-cols-3
-            - Middle tier highlighted and tagged
-            - Feature card 6px lift, 40% accent border, cursor-following glow
-        */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-24">
-          <div className="grid grid-cols-1 min-[960px]:grid-cols-3 gap-6">
-            {filteredServices.map((service, idx) => {
-              const depositAmount = Math.round(service.basePrice * 0.1);
-              // Middle tier or explicit highlight gets highlighted and tagged per Pulse spec
-              const isMiddleTier =
-                service.highlight ||
-                service.badge !== undefined ||
-                service.id.includes("growth") ||
-                service.id.includes("xray");
-
-              return (
-                <ScrollReveal key={service.id} stagger={((idx % 3) + 1) as 1 | 2 | 3}>
-                  <PulseCard
-                    highlight={isMiddleTier}
-                    className="p-7 sm:p-8 flex flex-col justify-between h-full relative"
-                  >
-                    {/* Middle Tier Tag / Badge (Pulse Three-Tier Specification) */}
-                    {isMiddleTier && (
-                      <div className="absolute top-0 right-0 bg-[var(--color-accent)] text-[var(--color-bg)] text-[10px] font-['Inter'] font-extrabold uppercase tracking-wider py-1 px-4 rounded-bl-xl shadow-xs">
-                        {service.badge || "Most Popular Plan"}
-                      </div>
-                    )}
-
-                    <div>
-                      {/* Header: Title & Category */}
-                      <div className="flex items-start justify-between gap-3 mb-4">
-                        <span className="font-['Inter'] text-[11px] font-bold text-[var(--color-text)] uppercase tracking-wider bg-[var(--color-bg)] px-3 py-1 rounded-full border border-[var(--color-accent-border-40)]">
-                          {service.typicalEngagement || "Standard Engagement"}
-                        </span>
-                      </div>
-
-                      <h3 className="font-['Inter'] text-xl font-bold text-[var(--color-text)] mb-2 leading-tight">
-                        {service.title}
-                      </h3>
-
-                      {/* Price Tag with Deposit calculation */}
-                      <div className="mb-4 pb-4 border-b border-[var(--color-border)]">
-                        <div className="flex items-baseline gap-2">
-                          <span className="font-['Inter'] text-3xl font-extrabold text-[var(--color-text)]">
-                            {paymentPreference === "deposit"
-                              ? `₹${depositAmount.toLocaleString("en-IN")}`
-                              : service.priceDisplay}
-                          </span>
-                          <span className="font-['Inter'] text-xs font-bold text-[var(--color-accent)]">
-                            {paymentPreference === "deposit"
-                              ? "(10% Kickoff Deposit)"
-                              : service.billingPeriod && service.billingPeriod !== "one-time"
-                              ? service.billingPeriod
-                              : "(Full Price)"}
-                          </span>
-                        </div>
-                        <p className="font-['Inter'] text-xs text-[var(--color-text-secondary)] mt-2 leading-relaxed">
-                          {service.description}
-                        </p>
-                      </div>
-
-                      {/* Deliverables List */}
-                      <div className="mb-6">
-                        <span className="font-['Inter'] text-[11px] font-bold text-[var(--color-text)] uppercase tracking-wider block mb-2.5">
-                          Deliverables &amp; Scope:
-                        </span>
-                        <ul className="flex flex-col gap-2 font-['Inter'] text-xs text-[var(--color-text-secondary)] font-semibold">
-                          {service.deliverables.map((del, dIdx) => (
-                            <li key={dIdx} className="flex items-start gap-2">
-                              <CircleCheckBig className="w-3.5 h-3.5 mt-0.5 text-[var(--color-accent)] shrink-0" />
-                              <span>{del}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-
-                    {/* Booking Action Footer */}
-                    <div className="pt-4 border-t border-[var(--color-border)] flex flex-col gap-3">
-                      <div className="flex items-center justify-between text-xs font-['Inter'] text-[var(--color-text-secondary)] font-semibold">
-                        <span>Full Scope Investment:</span>
-                        <span className="font-bold text-[var(--color-text)]">
-                          {service.priceDisplay}
-                        </span>
-                      </div>
-
-                      <button
-                        onClick={() => handleOpenBooking(service)}
-                        className="w-full py-3.5 px-4 rounded-xl font-['Inter'] text-xs sm:text-sm font-bold text-[var(--color-bg)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] active:scale-[0.98] transition-all shadow-[0_4px_16px_var(--color-accent-glow)] flex items-center justify-center gap-2 cursor-pointer"
-                      >
-                        <span>
-                          {paymentPreference === "deposit"
-                            ? `Book with 10% Deposit (₹${depositAmount.toLocaleString("en-IN")})`
-                            : `Book Full Service (${service.priceDisplay})`}
-                        </span>
-                        <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-                      </button>
-                    </div>
-                  </PulseCard>
-                </ScrollReveal>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* 3-PHASE CLIENT ENGAGEMENT MODEL */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-24">
-          <ScrollReveal>
-            <div className="p-8 sm:p-12 rounded-3xl bg-[var(--color-card-surface)] border border-[var(--color-border)] shadow-xs">
-              <div className="max-w-3xl mb-10">
-                <span className="font-['Inter'] text-xs font-extrabold text-[var(--color-accent)] uppercase tracking-widest mb-2 block">
-                  STRATEGIC ROADMAP
-                </span>
-                <h2 className="font-['Inter'] text-3xl sm:text-4xl font-extrabold text-[var(--color-text)]">
-                  Recommended 3-Phase Client Engagement Model
-                </h2>
-                <p className="font-['Inter'] text-sm sm:text-base text-[var(--color-text-secondary)] mt-2">
-                  For brands that need end-to-end compounding growth rather than isolated ad execution.
-                </p>
+        {/* ORGANIZED COMPACT SERVICE SECTIONS */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 space-y-12 sm:space-y-16 mb-16">
+          {/* 01: MONTHLY RETAINERS */}
+          {(selectedCategory === "all" || selectedCategory === "retainers") && (
+            <div>
+              <div className="editorial-section-header flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                  <span className="editorial-eyebrow mb-1.5">01 &bull; Ongoing Growth</span>
+                  <h2 className="font-['Inter'] editorial-heading text-2xl sm:text-3xl font-extrabold text-[var(--color-text)]">
+                    Monthly <span className="editorial-em">Performance Retainers</span>
+                  </h2>
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 min-[960px]:grid-cols-3 gap-6">
-                {THREE_PHASE_MODEL.map((phase, pIdx) => (
+              <div className="grid grid-cols-1 min-[960px]:grid-cols-3 gap-5 items-stretch">
+                {retainerServices.map((service, idx) => (
+                  <ServicePricingCard
+                    key={service.id}
+                    service={service}
+                    paymentPreference={paymentPreference}
+                    onBook={handleOpenBooking}
+                    index={idx}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 02: AI SYSTEMS & CONSULTATION */}
+          {(selectedCategory === "all" ||
+            selectedCategory === "ai-systems" ||
+            selectedCategory === "consultation") && (
+            <div>
+              <div className="editorial-section-header flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                  <span className="editorial-eyebrow mb-1.5">
+                    {selectedCategory === "consultation"
+                      ? "Private Session"
+                      : selectedCategory === "ai-systems"
+                      ? "Custom Builds"
+                      : "02 • Automation & Strategy"}
+                  </span>
+                  <h2 className="font-['Inter'] editorial-heading text-2xl sm:text-3xl font-extrabold text-[var(--color-text)]">
+                    {selectedCategory === "consultation" ? (
+                      <>1-on-1 <span className="editorial-em">Consultation</span></>
+                    ) : selectedCategory === "ai-systems" ? (
+                      <>AI-Integrated <span className="editorial-em">Growth Systems</span></>
+                    ) : (
+                      <>AI Systems &amp; <span className="editorial-em">Consultation</span></>
+                    )}
+                  </h2>
+                </div>
+              </div>
+
+              {selectedCategory === "consultation" ? (
+                <div className="max-w-md mx-auto">
+                  {consultationServices.map((service, idx) => (
+                    <ServicePricingCard
+                      key={service.id}
+                      service={service}
+                      paymentPreference={paymentPreference}
+                      onBook={handleOpenBooking}
+                      index={idx}
+                    />
+                  ))}
+                </div>
+              ) : selectedCategory === "ai-systems" ? (
+                <div className="grid grid-cols-1 min-[960px]:grid-cols-2 gap-5 max-w-4xl mx-auto items-stretch">
+                  {aiOnlyServices.map((service, idx) => (
+                    <ServicePricingCard
+                      key={service.id}
+                      service={service}
+                      paymentPreference={paymentPreference}
+                      onBook={handleOpenBooking}
+                      index={idx}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 min-[960px]:grid-cols-3 gap-5 items-stretch">
+                  {aiAndConsultServices.map((service, idx) => (
+                    <ServicePricingCard
+                      key={service.id}
+                      service={service}
+                      paymentPreference={paymentPreference}
+                      onBook={handleOpenBooking}
+                      index={idx}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* 03: FUNNEL & ADS AUDITS */}
+          {(selectedCategory === "all" || selectedCategory === "audits") && (
+            <div>
+              <div className="editorial-section-header flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                  <span className="editorial-eyebrow mb-1.5">
+                    {selectedCategory === "audits" ? "Diagnostic Reviews" : "03 • Diagnostics & Setup"}
+                  </span>
+                  <h2 className="font-['Inter'] editorial-heading text-2xl sm:text-3xl font-extrabold text-[var(--color-text)]">
+                    Funnel &amp; Ads <span className="editorial-em">Audits &amp; Setup</span>
+                  </h2>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 min-[960px]:grid-cols-2 gap-5 items-stretch">
+                {auditServices.map((service, idx) => (
+                  <ServicePricingCard
+                    key={service.id}
+                    service={service}
+                    paymentPreference={paymentPreference}
+                    onBook={handleOpenBooking}
+                    index={idx}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+
+        {/* COMPACT 3-PHASE ENGAGEMENT MODEL */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-14">
+          <ScrollReveal>
+            <div className="p-5 sm:p-8 rounded-3xl bg-[var(--color-card-surface)] border border-[var(--color-border)]">
+              <div className="mb-6">
+                <span className="editorial-eyebrow mb-2">Strategic Roadmap</span>
+                <h2 className="font-['Inter'] editorial-heading text-2xl sm:text-3xl font-extrabold text-[var(--color-text)]">
+                  3-Phase <span className="editorial-em">Engagement Model</span>
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 min-[960px]:grid-cols-3 gap-4">
+                {THREE_PHASE_MODEL.map((phase) => (
                   <div
                     key={phase.phase}
-                    className="p-6 rounded-2xl bg-[var(--color-bg)] border border-[var(--color-border)] flex flex-col justify-between"
+                    className="p-4 sm:p-5 rounded-2xl bg-[var(--color-bg)] border border-[var(--color-border)]"
                   >
-                    <div>
-                      <span className="font-['Inter'] text-xs font-bold text-[var(--color-accent)] tracking-wider block mb-2">
-                        {phase.phase}
-                      </span>
-                      <h3 className="font-['Inter'] text-xl font-bold text-[var(--color-text)] mb-1">
+                    <span className="font-mono text-[10px] font-bold text-[var(--color-accent)] uppercase tracking-wider block mb-1">
+                      {phase.phase}
+                    </span>
+                    <div className="flex items-baseline justify-between gap-2 mb-1.5">
+                      <h3 className="font-['Inter'] text-base font-bold text-[var(--color-text)]">
                         {phase.title}
                       </h3>
-                      <div className="font-['Inter'] text-lg font-extrabold text-[var(--color-accent)] mb-3">
+                      <span className="font-['Inter'] text-xs font-extrabold text-[var(--color-accent)]">
                         {phase.fee}
-                      </div>
-                      <p className="font-['Inter'] text-xs text-[var(--color-text-secondary)] leading-relaxed">
-                        {phase.description}
-                      </p>
+                      </span>
                     </div>
-                    <div className="mt-5 pt-3 border-t border-[var(--color-border)] flex items-center gap-1.5 text-[11px] text-[var(--color-accent)] font-bold">
-                      <span>Phase Step 0{pIdx + 1}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </div>
+                    <p className="font-['Inter'] text-xs text-[var(--color-text-secondary)] leading-relaxed">
+                      {phase.description}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -330,41 +462,37 @@ export default function PricingPage() {
           </ScrollReveal>
         </section>
 
-        {/* AD SPEND FRAMEWORK TABLE */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-24">
+        {/* COMPACT AD-SPEND GUIDELINES + COLLAPSIBLE TERMS */}
+        <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-12 mb-14 space-y-6">
           <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <span className="font-['Inter'] text-xs font-extrabold text-[var(--color-accent)] uppercase tracking-widest block mb-2">
-                RETAINER GUIDELINES
-              </span>
-              <h2 className="font-['Inter'] text-3xl font-extrabold text-[var(--color-text)]">
-                Suggested Ad-Spend Framework
-              </h2>
-              <p className="font-['Inter'] text-xs sm:text-sm text-[var(--color-text-secondary)] mt-2">
-                For smaller accounts, a fixed monthly retainer is recommended rather than a pure percentage-of-spend. For larger accounts, a hybrid structure applies.
-              </p>
-            </div>
-
-            <div className="max-w-4xl mx-auto rounded-3xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-card-surface)] shadow-xs">
+            <div className="rounded-2xl overflow-hidden border border-[var(--color-border)] bg-[var(--color-card-surface)]">
+              <div className="px-5 py-4 border-b border-[var(--color-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <h3 className="font-['Inter'] text-base font-bold text-[var(--color-text)]">
+                  Suggested Ad-Spend Framework
+                </h3>
+                <span className="font-mono text-[11px] text-[var(--color-text-muted)]">
+                  Retainer vs Hybrid Guidelines
+                </span>
+              </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-left font-['Inter'] text-xs sm:text-sm">
+                <table className="w-full text-left font-['Inter'] text-xs sm:text-sm min-w-[500px]">
                   <thead>
-                    <tr className="bg-[var(--color-bg)] border-b border-[var(--color-border)] text-[var(--color-text)] font-['Inter'] uppercase tracking-wider text-xs font-bold">
-                      <th className="py-4 px-6">Approx. Monthly Ad Spend</th>
-                      <th className="py-4 px-6">Suggested Management Model</th>
-                      <th className="py-4 px-6">Strategic Focus</th>
+                    <tr className="bg-[var(--color-bg)] border-b border-[var(--color-border)] text-[var(--color-text)] uppercase tracking-wider text-[11px] font-bold">
+                      <th className="py-3 px-5">Monthly Ad Spend</th>
+                      <th className="py-3 px-5">Management Model</th>
+                      <th className="py-3 px-5">Strategic Focus</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--color-border)] text-[var(--color-text-secondary)]">
                     {AD_SPEND_FRAMEWORK.map((row) => (
-                      <tr key={row.spendTier} className="hover:bg-[var(--color-bg)] transition-colors">
-                        <td className="py-4 px-6 font-bold text-[var(--color-text)]">
+                      <tr key={row.spendTier}>
+                        <td className="py-3 px-5 font-bold text-[var(--color-text)]">
                           {row.spendTier}
                         </td>
-                        <td className="py-4 px-6 text-[var(--color-accent)] font-bold">
+                        <td className="py-3 px-5 text-[var(--color-accent)] font-bold">
                           {row.model}
                         </td>
-                        <td className="py-4 px-6 font-medium">{row.suitability}</td>
+                        <td className="py-3 px-5">{row.suitability}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -372,64 +500,83 @@ export default function PricingPage() {
               </div>
             </div>
           </ScrollReveal>
-        </section>
 
-        {/* TERMS & COMMERCIAL NOTES */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 mb-24">
-          <ScrollReveal>
-            <div className="max-w-4xl mx-auto p-8 rounded-3xl bg-[var(--color-card-surface)] border border-[var(--color-border)] shadow-xs">
-              <div className="flex items-center gap-2 mb-4">
+          {/* Collapsible Terms Accordion */}
+          <div className="rounded-2xl bg-[var(--color-card-surface)] border border-[var(--color-border)] overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setShowTerms((v) => !v)}
+              className="w-full px-5 py-4 flex items-center justify-between text-left cursor-pointer hover:bg-[var(--color-bg)]/50 transition-colors"
+            >
+              <span className="flex items-center gap-2 font-['Inter'] text-sm font-bold text-[var(--color-text)]">
                 <FileText className="w-4 h-4 text-[var(--color-accent)]" />
-                <h3 className="font-['Inter'] text-lg font-bold text-[var(--color-text)]">
-                  Terms &amp; Commercial Notes
-                </h3>
+                <span>Terms &amp; Commercial Notes ({COMMERCIAL_TERMS.length})</span>
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 text-[var(--color-accent)] transition-transform ${
+                  showTerms ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+            {showTerms && (
+              <div className="px-5 pb-5 pt-2 border-t border-[var(--color-border-hairline)]">
+                <ul className="flex flex-col gap-2 font-['Inter'] text-xs text-[var(--color-text-secondary)] leading-relaxed">
+                  {COMMERCIAL_TERMS.map((term, tIdx) => (
+                    <li key={tIdx} className="flex items-start gap-2">
+                      <span className="text-[var(--color-accent)] font-bold">&bull;</span>
+                      <span>{term}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="flex flex-col gap-2.5 font-['Inter'] text-xs text-[var(--color-text-secondary)] leading-relaxed">
-                {COMMERCIAL_TERMS.map((term, tIdx) => (
-                  <li key={tIdx} className="flex items-start gap-2">
-                    <span className="text-[var(--color-accent)] font-bold">&bull;</span>
-                    <span>{term}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </ScrollReveal>
+            )}
+          </div>
         </section>
 
-        {/* FREQUENTLY ASKED QUESTIONS */}
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12 mb-16">
-          <ScrollReveal className="text-center mb-10">
-            <span className="font-['Inter'] text-xs font-extrabold text-[var(--color-accent)] uppercase tracking-widest block mb-2">
-              COMMON INQUIRIES
-            </span>
-            <h2 className="font-['Inter'] text-3xl font-extrabold text-[var(--color-text)]">
-              Frequently Asked Questions
+        {/* COMPACT FAQ ACCORDION */}
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12 mb-8">
+          <div className="text-center mb-6">
+            <span className="editorial-eyebrow-centered mb-2">Common Inquiries</span>
+            <h2 className="font-['Inter'] editorial-heading text-2xl sm:text-3xl font-extrabold text-[var(--color-text)]">
+              Frequently Asked <span className="editorial-em">Questions</span>
             </h2>
-          </ScrollReveal>
+          </div>
 
-          <div className="flex flex-col gap-4">
-            {FAQS.map((faq, fIdx) => (
-              <ScrollReveal key={fIdx} stagger={((fIdx % 4) + 1) as 1 | 2 | 3 | 4}>
-                <div className="p-6 rounded-2xl bg-[var(--color-card-surface)] border border-[var(--color-border)] shadow-xs">
-                  <div className="flex items-start gap-3">
-                    <HelpCircle className="w-4 h-4 text-[var(--color-accent)] shrink-0 mt-0.5" />
-                    <div>
-                      <h4 className="font-['Inter'] text-base font-bold text-[var(--color-text)] mb-1.5">
-                        {faq.q}
-                      </h4>
-                      <p className="font-['Inter'] text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">
-                        {faq.a}
-                      </p>
+          <div className="flex flex-col gap-3">
+            {FAQS.map((faq, fIdx) => {
+              const isOpen = openFaq === fIdx;
+              return (
+                <div
+                  key={fIdx}
+                  className="rounded-2xl bg-[var(--color-card-surface)] border border-[var(--color-border)] overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : fIdx)}
+                    className="w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-left cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2.5 font-['Inter'] text-sm font-bold text-[var(--color-text)]">
+                      <HelpCircle className="w-4 h-4 text-[var(--color-accent)] shrink-0" />
+                      <span>{faq.q}</span>
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-[var(--color-accent)] shrink-0 transition-transform ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 pt-1 border-t border-[var(--color-border-hairline)] font-['Inter'] text-xs sm:text-sm text-[var(--color-text-secondary)] leading-relaxed">
+                      {faq.a}
                     </div>
-                  </div>
+                  )}
                 </div>
-              </ScrollReveal>
-            ))}
+              );
+            })}
           </div>
         </section>
       </main>
 
-      {/* RAZORPAY CHECKOUT MODAL */}
       <RazorpayModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}

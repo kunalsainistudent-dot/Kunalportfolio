@@ -14,7 +14,7 @@ interface PulseCardProps extends React.HTMLAttributes<HTMLDivElement> {
  * - Hover lift 6px (transform: translateY(-6px))
  * - Border turns accent at 40% (var(--color-accent-border-40))
  * - Cursor-following glow with orange at 18% opacity (var(--color-accent-glow))
- * - Only transform and opacity animated
+ * - Directly passes flex/grid/padding classes to root container without extra wrapper divs
  */
 export default function PulseCard({
   children,
@@ -37,7 +37,7 @@ export default function PulseCard({
       {...props}
     >
       <div className="pulse-card-glow" />
-      <div className="relative z-10 w-full h-full">{children}</div>
+      {children}
     </div>
   );
 }

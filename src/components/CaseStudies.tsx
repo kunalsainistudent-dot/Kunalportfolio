@@ -3,68 +3,59 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  TrendingUp,
-  ArrowUpRight,
-  Sparkles,
   Building,
   ShoppingBag,
   Cpu,
-  CheckCircle2,
-  BarChart,
-  Layers,
-  ArrowRight,
-  ShieldCheck,
   Quote,
+  ChevronDown,
 } from "lucide-react";
 import PulseCard from "@/components/PulseCard";
 import ScrollReveal from "@/components/ScrollReveal";
 
 /**
- * Pulse Case Studies Architecture
- * - Feature cards with 6px hover lift, 40% accent border, cursor-following glow (18% orange)
- * - Responsive: Under 960px stacks to 1 column
- * - Pure brand.css variables (0 hardcoded hex colors)
- * - Retains all client case studies, statistics, and testimonials
+ * Case Studies Showcase — Scannable Impact First
+ * - Leads with Client, Result Headline, and 3 Hero Metric Tiles
+ * - Concise Problem -> Solution summary + Quote watermark
+ * - Optional "View Architecture & Stack" toggle keeps technical depth 1 click away
+ *   without cluttering first-glance readability
  */
 
 const CASE_STUDIES = [
   {
     id: "real-estate",
+    num: "01",
     category: "Luxury Real Estate",
     client: "PrimeEstates Luxury Living",
     icon: Building,
-    headline: "$14.2M High-Intent Pipeline Generated with Autonomous WhatsApp Qualification",
-    summary:
-      "Engineered a closed-loop Meta CAPI acquisition pipeline paired with an autonomous 24/7 conversational AI agent that pre-qualified luxury property buyers before booking in-person viewings.",
-    problem: "Previous agency generated high lead volume, but 80%+ were unqualified tire-kickers wasting broker time with low viewing attendance.",
-    solution: "Deployed Meta CAPI offline conversion signals back to Meta, paired with an autonomous WhatsApp SDR that filtered buyers by liquidity.",
+    headline: "$14.2M Pipeline Generated via Autonomous WhatsApp Qualification",
+    problem: "80%+ of paid leads were unqualified tire-kickers wasting broker hours.",
+    solution: "Meta CAPI offline conversion feedback paired with an autonomous WhatsApp liquidity qualifier.",
     metrics: [
-      { label: "Pipeline Value", value: "$14.2M", sub: "Verified sales contracts" },
-      { label: "Blended ROAS", value: "6.2x", sub: "Meta CAPI & Paid Search" },
-      { label: "Tour Booking CPA", value: "-54%", sub: "Drop in acquisition cost" },
+      { label: "Pipeline Value", value: "$14.2M" },
+      { label: "Blended ROAS", value: "6.2x" },
+      { label: "Tour CPA", value: "-54%" },
     ],
     strategy: [
       "Algorithmic audience exclusions filtering out sub-tier financial demographics",
       "Dynamic Meta CAPI offline conversion signal sync with CRM closures",
       "Autonomous WhatsApp AI bot verifying proof of liquidity and auto-scheduling tours",
     ],
-    techStack: ["Meta Ads", "Google Search", "Meta CAPI", "WhatsApp AI Agent", "HubSpot CRM"],
+    techStack: ["Meta Ads", "Google Search", "Meta CAPI", "WhatsApp AI", "HubSpot CRM"],
     quote: "Kunal eliminated tire-kickers entirely. Our sales directors only meet buyers who have passed algorithmic liquidity checks.",
   },
   {
     id: "ecommerce",
+    num: "02",
     category: "D2C Apparel & Lifestyle",
     client: "Aura Botanicals & Lifestyle",
     icon: ShoppingBag,
     headline: "Scaled Revenue from $180k/mo to $650k/mo at 4.4x Blended ROAS",
-    summary:
-      "Implemented a rapid-iteration creative testing matrix rooted in behavioral consumer psychology, unlocking viral UGC angles and sub-second mobile checkout conversion rates.",
-    problem: "Ad fatigue throttled scale at $180k/mo. Increasing ad spend compressed ROAS below breakeven due to repetitive creative hooks.",
-    solution: "Built a 30-angle weekly UGC testing matrix targeting 4 distinct psychological buyer archetypes with 1-click mobile upsells.",
+    problem: "Ad fatigue capped scale at $180k/mo and compressed ROAS as spend increased.",
+    solution: "Built a 30-angle weekly psychological UGC testing matrix with 1-click mobile upsells.",
     metrics: [
-      { label: "Monthly Revenue", value: "3.6x", sub: "$180k/mo to $650k/mo" },
-      { label: "Blended ROAS", value: "4.4x", sub: "Maintained at 4x spend" },
-      { label: "Lander Hook Rate", value: "+72%", sub: "3-second video retention" },
+      { label: "Revenue Growth", value: "3.6x" },
+      { label: "Blended ROAS", value: "4.4x" },
+      { label: "3s Hook Rate", value: "+72%" },
     ],
     strategy: [
       "Deconstructed consumer cognitive purchase barriers through video objection destruction",
@@ -76,18 +67,17 @@ const CASE_STUDIES = [
   },
   {
     id: "b2b-saas",
+    num: "03",
     category: "B2B Enterprise SaaS",
     client: "NeuralScale AI Infrastructure",
     icon: Cpu,
-    headline: "-68% Demo CPA with High-Intent Commercial Search Dominance",
-    summary:
-      "Captured high-intent search traffic targeting enterprise engineering leaders and converted prospects through personalized, interactive pipeline funnels.",
-    problem: "Enterprise demo costs averaged $320/demo with high drop-off on static lead capture forms.",
-    solution: "Redesigned acquisition around high-intent long-tail keywords and replaced static forms with an interactive ROI calculator.",
+    headline: "-68% Demo CPA via Commercial Search Intent Dominance",
+    problem: "Enterprise demos cost $320 each with high abandonment on static capture forms.",
+    solution: "Captured exact high-intent search terms with an interactive ROI calculator funnel.",
     metrics: [
-      { label: "Demo CPA Reduction", value: "-68%", sub: "From $320 to $102/demo" },
-      { label: "Booked Demos", value: "380+", sub: "Direct calendar meetings" },
-      { label: "Pipeline ACV", value: "$4.8M", sub: "Enterprise contract value" },
+      { label: "Demo CPA", value: "-68%" },
+      { label: "Booked Demos", value: "380+" },
+      { label: "Pipeline ACV", value: "$4.8M" },
     ],
     strategy: [
       "Hyper-targeted Google Search & YouTube campaigns targeting exact tech stack keywords",
@@ -101,154 +91,146 @@ const CASE_STUDIES = [
 
 export default function CaseStudies() {
   const [activeTab, setActiveTab] = useState(0);
+  const [showTech, setShowTech] = useState(false);
   const activeStudy = CASE_STUDIES[activeTab];
   const Icon = activeStudy.icon;
 
   return (
     <section
       id="case-studies"
-      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-20 lg:py-28"
+      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-24"
     >
-      {/* Background ambient lighting at 18% opacity */}
-      <div className="pointer-events-none absolute top-1/2 left-1/3 w-[600px] h-[300px] bg-[var(--color-accent)] opacity-[0.10] blur-[140px] rounded-full -z-10" />
-
-      {/* Header */}
-      <ScrollReveal className="flex flex-col items-center text-center mb-12 sm:mb-16">
-        <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-[var(--color-card-surface)] border-2 border-[var(--color-accent)] text-[var(--color-text)] font-['Inter'] text-xs font-bold uppercase tracking-wider mb-4 shadow-xs">
-          <Sparkles className="w-3.5 h-3.5 text-[var(--color-accent)]" />
-          <span>PROVEN IMPACT &bull; AUDITED PORTFOLIO RESULTS</span>
+      <ScrollReveal className="editorial-section-header flex flex-col min-[960px]:flex-row min-[960px]:items-end justify-between gap-4">
+        <div>
+          <span className="editorial-eyebrow mb-3">Case Studies</span>
+          <h2 className="font-['Inter'] editorial-heading text-3xl sm:text-5xl font-extrabold text-[var(--color-text)]">
+            SELECTED WORK. <span className="editorial-em">VERIFIED IMPACT.</span>
+          </h2>
         </div>
-        <h2 className="font-['Inter'] text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[var(--color-text)] tracking-tight leading-[1.1]">
-          SYSTEMIC BREAKTHROUGHS. <br />
-          <span className="text-[var(--color-accent)]">VERIFIED ATTRIBUTION.</span>
-        </h2>
-        <p className="font-['Inter'] text-sm sm:text-base text-[var(--color-text-secondary)] max-w-2xl mt-4">
-          Real client engagements with deterministic attribution, rigorous unit economics, and custom AI systems.
-        </p>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {CASE_STUDIES.map((study, idx) => (
+            <button
+              key={study.id}
+              onClick={() => setActiveTab(idx)}
+              className={`px-4 py-2 rounded-full font-['Inter'] text-xs font-bold transition-all border cursor-pointer ${
+                activeTab === idx
+                  ? "bg-[var(--color-accent)] text-[var(--color-bg)] border-[var(--color-accent)] shadow-[0_4px_16px_var(--color-accent-glow)]"
+                  : "bg-[var(--color-card-surface)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-accent-border-40)] hover:text-[var(--color-text)]"
+              }`}
+            >
+              {study.category}
+            </button>
+          ))}
+        </div>
       </ScrollReveal>
 
-      {/* Case Study Category Tabs */}
-      <ScrollReveal stagger={1} className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
-        {CASE_STUDIES.map((study, idx) => (
-          <button
-            key={study.id}
-            onClick={() => setActiveTab(idx)}
-            className={`px-5 py-2.5 rounded-full font-['Inter'] text-xs sm:text-sm font-bold transition-all duration-200 border flex items-center gap-2 ${
-              activeTab === idx
-                ? "bg-[var(--color-accent)] text-[var(--color-bg)] border-[var(--color-accent)] shadow-[0_4px_16px_var(--color-accent-glow)]"
-                : "bg-[var(--color-card-surface)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-accent-border-40)] hover:text-[var(--color-text)]"
-            }`}
-          >
-            <span>{study.category}</span>
-          </button>
-        ))}
-      </ScrollReveal>
-
-      {/* Active Case Study Showcase (Responsive: Under 960px 1 column) */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeStudy.id}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.35 }}
+          exit={{ opacity: 0, y: -16 }}
+          transition={{ duration: 0.3 }}
         >
-          <PulseCard className="p-8 sm:p-12">
-            <div className="grid grid-cols-1 min-[960px]:grid-cols-12 gap-8 lg:gap-12">
-              {/* Left Column: Problem, Solution & Metrics */}
-              <div className="min-[960px]:col-span-7 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-2 rounded-xl bg-[var(--color-bg)] text-[var(--color-accent)] border border-[var(--color-border)]">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="px-3 py-1 rounded-full text-xs font-['Inter'] font-bold uppercase tracking-wider border border-[var(--color-accent-border-40)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]">
-                      {activeStudy.client}
-                    </span>
+          <PulseCard className="p-5 sm:p-10">
+            <div className="grid grid-cols-1 min-[960px]:grid-cols-12 gap-6 sm:gap-8 items-start">
+              {/* Left: Client + Big Headline + 3 Big Metrics + Problem/Solution */}
+              <div className="min-[960px]:col-span-7 space-y-5 sm:space-y-6">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 rounded-xl bg-[var(--color-bg)] text-[var(--color-accent)] border border-[var(--color-border)]">
+                    <Icon className="w-4 h-4" />
                   </div>
-
-                  <h3 className="font-['Inter'] text-2xl sm:text-3xl font-extrabold text-[var(--color-text)] leading-tight mb-4">
-                    {activeStudy.headline}
-                  </h3>
-
-                  <p className="font-['Inter'] text-sm sm:text-base text-[var(--color-text-secondary)] leading-relaxed mb-6">
-                    {activeStudy.summary}
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                    <div className="p-4 rounded-2xl bg-[var(--color-bg)] border border-[var(--color-border)]">
-                      <span className="font-['Inter'] text-xs font-bold text-[var(--color-accent)] uppercase block mb-1">
-                        The Bottleneck
-                      </span>
-                      <p className="font-['Inter'] text-xs text-[var(--color-text-secondary)] leading-relaxed">
-                        {activeStudy.problem}
-                      </p>
-                    </div>
-                    <div className="p-4 rounded-2xl bg-[var(--color-bg)] border border-[var(--color-accent-border-40)]">
-                      <span className="font-['Inter'] text-xs font-bold text-[var(--color-accent)] uppercase block mb-1">
-                        Engineering Solution
-                      </span>
-                      <p className="font-['Inter'] text-xs text-[var(--color-text)] font-medium leading-relaxed">
-                        {activeStudy.solution}
-                      </p>
-                    </div>
-                  </div>
+                  <span className="px-3 py-1 rounded-full text-[11px] font-['Inter'] font-bold uppercase tracking-wider border border-[var(--color-accent-border-40)] bg-[var(--color-accent-subtle)] text-[var(--color-accent)]">
+                    {activeStudy.client}
+                  </span>
                 </div>
 
-                {/* 3 Metric Cards */}
-                <div className="grid grid-cols-3 gap-3 pt-6 border-t border-[var(--color-border)]">
-                  {activeStudy.metrics.map((m, idx) => (
-                    <div key={idx} className="p-3.5 rounded-2xl bg-[var(--color-bg)] border border-[var(--color-border)] text-center">
-                      <span className="text-[11px] font-['Inter'] font-bold text-[var(--color-text-secondary)] block mb-1">
-                        {m.label}
-                      </span>
-                      <span className="font-['Inter'] text-xl sm:text-2xl font-extrabold text-[var(--color-accent)] block">
+                <h3 className="font-['Inter'] text-xl sm:text-3xl font-extrabold text-[var(--color-text)] leading-tight tracking-tight">
+                  {activeStudy.headline}
+                </h3>
+
+                {/* 3 Big Result Numbers Front & Center */}
+                <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                  {activeStudy.metrics.map((m) => (
+                    <div key={m.label} className="p-2.5 sm:p-4 rounded-2xl bg-[var(--color-bg)] border border-[var(--color-border)] text-center">
+                      <span className="font-['Inter'] text-lg min-[400px]:text-xl sm:text-3xl font-extrabold text-[var(--color-accent)] block">
                         {m.value}
                       </span>
-                      <span className="text-[10px] text-[var(--color-text-secondary)] truncate block">
-                        {m.sub}
+                      <span className="text-[10px] sm:text-[11px] font-['Inter'] font-semibold text-[var(--color-text-secondary)] block mt-0.5 sm:mt-1 leading-tight">
+                        {m.label}
                       </span>
                     </div>
                   ))}
                 </div>
+
+                {/* Concise Problem -> Solution */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                  <div className="p-4 rounded-2xl bg-[var(--color-bg)] border border-[var(--color-border)]">
+                    <span className="font-mono text-[10px] font-bold text-[var(--color-text-muted)] uppercase block mb-1">
+                      Bottleneck
+                    </span>
+                    <p className="text-[var(--color-text-secondary)] leading-relaxed">{activeStudy.problem}</p>
+                  </div>
+                  <div className="p-4 rounded-2xl bg-[var(--color-bg)] border border-[var(--color-accent-border-40)]">
+                    <span className="font-mono text-[10px] font-bold text-[var(--color-accent)] uppercase block mb-1">
+                      Solution
+                    </span>
+                    <p className="text-[var(--color-text)] font-medium leading-relaxed">{activeStudy.solution}</p>
+                  </div>
+                </div>
               </div>
 
-              {/* Right Column: Execution Strategy & Testimonial Quote */}
-              <div className="min-[960px]:col-span-5 flex flex-col justify-between space-y-6 pt-4 lg:pt-0 lg:border-l border-[var(--color-border)] lg:pl-10">
-                <div>
-                  <h4 className="font-['Inter'] text-xs font-bold uppercase tracking-wider text-[var(--color-accent)] mb-4 flex items-center gap-1.5">
-                    <Layers className="w-3.5 h-3.5 text-[var(--color-accent)]" />
-                    Key Architecture Deployed
-                  </h4>
-                  <ul className="space-y-3 mb-6">
-                    {activeStudy.strategy.map((item, sIdx) => (
-                      <li key={sIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--color-text)]">
-                        <CheckCircle2 className="w-4 h-4 text-[var(--color-accent)] shrink-0 mt-0.5" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {activeStudy.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1 rounded-full text-[11px] font-mono bg-[var(--color-bg)] border border-[var(--color-border)] text-[var(--color-text-secondary)]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+              {/* Right: Client Quote + Expandable Technical Breakdown */}
+              <div className="min-[960px]:col-span-5 flex flex-col space-y-4 min-[960px]:border-l border-[var(--color-border-hairline)] min-[960px]:pl-8">
+                <div className="p-6 rounded-2xl bg-[var(--color-bg)] border border-[var(--color-border)] relative overflow-hidden">
+                  <Quote className="w-10 h-10 text-[var(--color-accent)] opacity-15 absolute top-3 right-3 pointer-events-none" />
+                  <p className="font-['Inter'] text-xs sm:text-sm italic text-[var(--color-text)] leading-relaxed mb-4 pr-6">
+                    &ldquo;{activeStudy.quote}&rdquo;
+                  </p>
+                  <div className="pt-3 border-t border-[var(--color-border-hairline)]">
+                    <span className="font-['Inter'] text-xs font-bold text-[var(--color-accent)] block">
+                      Executive Leadership
+                    </span>
+                    <span className="font-mono text-[10px] text-[var(--color-text-muted)] block">
+                      {activeStudy.client}
+                    </span>
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[var(--color-bg)] border border-[var(--color-border)] relative">
-                  <Quote className="w-6 h-6 text-[var(--color-accent)] opacity-40 absolute top-4 right-4" />
-                  <p className="font-['Inter'] text-xs sm:text-sm italic text-[var(--color-text-secondary)] leading-relaxed mb-3">
-                    &ldquo;{activeStudy.quote}&rdquo;
-                  </p>
-                  <span className="font-['Inter'] text-xs font-bold text-[var(--color-accent)] block">
-                    &mdash; Executive Leadership, {activeStudy.client}
-                  </span>
+                {/* Expandable Stack & Strategy Details */}
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setShowTech((v) => !v)}
+                    className="w-full py-2.5 px-4 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] hover:border-[var(--color-accent-border-40)] flex items-center justify-between text-xs font-['Inter'] font-bold text-[var(--color-text)] transition-colors cursor-pointer"
+                  >
+                    <span>{showTech ? "Hide Stack & Execution Details" : "View Stack & Execution Details"}</span>
+                    <ChevronDown className={`w-4 h-4 text-[var(--color-accent)] transition-transform ${showTech ? "rotate-180" : ""}`} />
+                  </button>
+
+                  {showTech && (
+                    <div className="mt-3 p-4 rounded-xl bg-[var(--color-bg)] border border-[var(--color-border)] space-y-3">
+                      <ul className="space-y-2">
+                        {activeStudy.strategy.map((item, sIdx) => (
+                          <li key={sIdx} className="flex items-start gap-2 text-xs text-[var(--color-text-secondary)]">
+                            <span className="text-[var(--color-accent)] font-bold shrink-0">&mdash;</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--color-border-hairline)]">
+                        {activeStudy.techStack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-[var(--color-card-surface)] border border-[var(--color-border)] text-[var(--color-text-secondary)]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

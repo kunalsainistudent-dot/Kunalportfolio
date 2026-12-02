@@ -456,7 +456,7 @@ export default function RazorpayModal({
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Kunal Saini"
-                          className="w-full h-11 pl-10 pr-4 rounded-xl bg-[var(--color-bg)] text-[var(--color-text)] text-xs font-['Inter'] font-medium border border-[var(--color-border)] focus:border-[var(--color-accent)] focus:outline-none"
+                          className="w-full h-11 pl-10 pr-4 rounded-xl bg-[var(--color-bg)] text-[var(--color-text)] text-base sm:text-xs font-['Inter'] font-medium border border-[var(--color-border)] focus:border-[var(--color-accent)] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -474,7 +474,7 @@ export default function RazorpayModal({
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="you@company.com"
-                          className="w-full h-11 pl-10 pr-4 rounded-xl bg-[var(--color-bg)] text-[var(--color-text)] text-xs font-['Inter'] font-medium border border-[var(--color-border)] focus:border-[var(--color-accent)] focus:outline-none"
+                          className="w-full h-11 pl-10 pr-4 rounded-xl bg-[var(--color-bg)] text-[var(--color-text)] text-base sm:text-xs font-['Inter'] font-medium border border-[var(--color-border)] focus:border-[var(--color-accent)] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -494,7 +494,7 @@ export default function RazorpayModal({
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+91 98765 43210"
-                          className="w-full h-11 pl-10 pr-4 rounded-xl bg-[var(--color-bg)] text-[var(--color-text)] text-xs font-['Inter'] font-medium border border-[var(--color-border)] focus:border-[var(--color-accent)] focus:outline-none"
+                          className="w-full h-11 pl-10 pr-4 rounded-xl bg-[var(--color-bg)] text-[var(--color-text)] text-base sm:text-xs font-['Inter'] font-medium border border-[var(--color-border)] focus:border-[var(--color-accent)] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -511,7 +511,7 @@ export default function RazorpayModal({
                           value={website}
                           onChange={(e) => setWebsite(e.target.value)}
                           placeholder="https://yourbrand.com"
-                          className="w-full h-11 pl-10 pr-4 rounded-xl bg-[var(--color-bg)] text-[var(--color-text)] text-xs font-['Inter'] font-medium border border-[var(--color-border)] focus:border-[var(--color-accent)] focus:outline-none"
+                          className="w-full h-11 pl-10 pr-4 rounded-xl bg-[var(--color-bg)] text-[var(--color-text)] text-base sm:text-xs font-['Inter'] font-medium border border-[var(--color-border)] focus:border-[var(--color-accent)] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -527,7 +527,7 @@ export default function RazorpayModal({
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="e.g. Scaling Meta Ads from ₹2L to ₹10L/mo, CAPI integration, or autonomous WhatsApp lead bot."
-                      className="w-full p-3 rounded-xl bg-[var(--color-bg)] text-[var(--color-text)] text-xs font-['Inter'] font-medium border border-[var(--color-border)] focus:border-[var(--color-accent)] focus:outline-none resize-none"
+                      className="w-full p-3 rounded-xl bg-[var(--color-bg)] text-[var(--color-text)] text-base sm:text-xs font-['Inter'] font-medium border border-[var(--color-border)] focus:border-[var(--color-accent)] focus:outline-none resize-none"
                     />
                   </div>
                 </div>
