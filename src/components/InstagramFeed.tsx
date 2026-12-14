@@ -131,15 +131,15 @@ export default function InstagramFeed() {
   return (
     <section
       id="instagram-content"
-      className="relative w-full bg-[var(--color-bg-deep)] border-y border-[var(--color-border-hairline)] py-12 sm:py-16 lg:py-24"
+      className="relative w-full bg-[var(--color-bg-deep)] border-y border-[var(--color-border-hairline)] py-12 sm:py-16 lg:py-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative">
         <ScrollReveal className="editorial-section-header flex flex-col min-[960px]:flex-row min-[960px]:items-end justify-between gap-4">
           <div>
-            <span className="editorial-eyebrow mb-3">@digitalkunalsaini</span>
-            <h2 className="font-['Inter'] editorial-heading text-3xl sm:text-5xl font-extrabold text-[var(--color-text)]">
-              WEEKLY BREAKDOWNS.{" "}
-              <span className="editorial-em">FIELD-TESTED.</span>
+            <span className="editorial-eyebrow mb-2.5">@digitalkunalsaini</span>
+            <h2 className="font-['Inter'] editorial-heading text-2xl sm:text-4xl lg:text-[44px] font-bold text-[var(--color-text)]">
+              Weekly breakdowns.{" "}
+              <span className="editorial-em">Field-tested.</span>
             </h2>
           </div>
 

@@ -19,7 +19,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-24"
+      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-20"
     >
       <div className="grid grid-cols-1 min-[960px]:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
         {/* Left: Portrait & Badges */}
@@ -69,11 +69,11 @@ export default function About() {
 
         {/* Right: Concise Narrative + KPI Strip */}
         <ScrollReveal stagger={2} className="min-[960px]:col-span-7 flex flex-col">
-          <span className="editorial-eyebrow mb-3">About Kunal</span>
+          <span className="editorial-eyebrow mb-2.5">About Kunal</span>
 
-          <h2 className="font-['Inter'] editorial-heading text-3xl sm:text-5xl font-extrabold text-[var(--color-text)] mb-4">
-            RUTHLESS PAID ADS.{" "}
-            <span className="editorial-em">AUTONOMOUS AI.</span>
+          <h2 className="font-['Inter'] editorial-heading text-2xl sm:text-4xl lg:text-[44px] font-bold text-[var(--color-text)] mb-4">
+            Ruthless paid ads.{" "}
+            <span className="editorial-em">Autonomous AI.</span>
           </h2>
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[var(--color-text-muted)] pb-4 mb-5 border-b border-[var(--color-border-hairline)]">

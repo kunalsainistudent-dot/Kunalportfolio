@@ -84,7 +84,7 @@ body {
   position: relative;
   background-color: var(--color-card-surface);
   border: 1px solid var(--color-border);
-  border-radius: 1.5rem;
+  border-radius: 1.125rem;
   overflow: hidden;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
@@ -119,26 +119,25 @@ body {
   opacity: 1;
 }
 
-/* Three-Tier Pricing Highlight (Middle Tier highlighted & tagged — aligned evenly in grid) */
+/* Three-Tier Pricing Highlight (Calmer border + subtle glow) */
 .pulse-tier-featured {
-  border: 2px solid var(--color-accent);
+  border: 1.5px solid var(--color-accent-border-40);
   background-color: var(--color-card-surface);
-  box-shadow: 0 18px 46px var(--color-accent-glow);
+  box-shadow: 0 12px 32px var(--color-accent-glow-sm);
 }
 
 .pulse-tier-featured:hover {
   transform: translateY(-6px);
   border-color: var(--color-accent);
+  box-shadow: 0 16px 40px var(--color-accent-glow);
 }
 
-/* Scroll Reveals with IntersectionObserver:
-   Fade up 24px, 0.8s, 80ms stagger, transform & opacity only
-*/
+/* Scroll Reveals with IntersectionObserver */
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(16px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform, opacity;
 }
 
@@ -234,13 +233,13 @@ body {
 
 /* Editorial tight-tracked headline & italic orange accent */
 .editorial-heading {
-  letter-spacing: -0.035em;
-  line-height: 1.04;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
 }
 
 .editorial-em {
   font-style: italic;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-accent);
 }
 
@@ -253,9 +252,18 @@ body {
 
 @media (min-width: 640px) {
   .editorial-section-header {
-    padding-bottom: 1.75rem;
-    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.25rem;
   }
+}
+
+/* Hide scrollbars cleanly for horizontal pill rows on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Smooth infinite marquee strip (Transform only) */

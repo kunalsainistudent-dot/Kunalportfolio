@@ -139,27 +139,27 @@ export default function ContactForm() {
   return (
     <section
       id="audit-form"
-      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-24"
+      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-20"
     >
       {/* Background ambient light at 18% opacity */}
       <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-[var(--color-accent)] opacity-[0.12] blur-[150px] rounded-full -z-10" />
 
       {/* Centered Double-Barred Editorial Header (Kalam Final CTA Pattern) */}
-      <ScrollReveal className="max-w-3xl mx-auto flex flex-col items-center text-center mb-8 sm:mb-12">
-        <span className="editorial-eyebrow-centered mb-3 sm:mb-4">
-          Accelerate Growth &bull; Diagnostic Audit
+      <ScrollReveal className="max-w-2xl mx-auto flex flex-col items-center text-center mb-8 sm:mb-10">
+        <span className="editorial-eyebrow-centered mb-3">
+          Diagnostic Audit
         </span>
-        <h2 className="font-['Inter'] editorial-heading text-3xl sm:text-5xl font-extrabold text-[var(--color-text)]">
-          LET&apos;S SCALE YOUR ACQUISITION. <br />
-          <span className="editorial-em">CLAIM YOUR AUDIT.</span>
+        <h2 className="font-['Inter'] editorial-heading text-2xl sm:text-4xl lg:text-[44px] font-bold text-[var(--color-text)]">
+          Let&apos;s scale your acquisition.{" "}
+          <span className="editorial-em block sm:inline">Claim your audit.</span>
         </h2>
-        <p className="font-['Inter'] text-sm sm:text-lg font-medium text-[var(--color-text-secondary)] mt-3 sm:mt-4 leading-relaxed">
+        <p className="font-['Inter'] text-sm sm:text-base font-normal text-[var(--color-text-secondary)] mt-3 leading-relaxed">
           Complete the 2-step diagnostic below for your forensic performance audit, or{" "}
           <a
             href="https://calendar.app.google/gAb9osZfSYNnnoLa8"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[var(--color-link)] hover:underline font-bold inline-flex items-center gap-1"
+            className="text-[var(--color-link)] hover:underline font-semibold inline-flex items-center gap-1"
           >
             book your call directly on Google Calendar &rarr;
           </a>

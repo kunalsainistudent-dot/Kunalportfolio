@@ -58,12 +58,12 @@ const VERTICALS = [
 
 export default function SocialProof() {
   return (
-    <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-24">
+    <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-20">
       <ScrollReveal className="editorial-section-header flex flex-col min-[960px]:flex-row min-[960px]:items-end justify-between gap-4">
         <div>
-          <span className="editorial-eyebrow mb-3">Verified Outcomes</span>
-          <h2 className="font-['Inter'] editorial-heading text-3xl sm:text-5xl font-extrabold text-[var(--color-text)]">
-            PROVEN RETURNS. <span className="editorial-em">BY THE NUMBERS.</span>
+          <span className="editorial-eyebrow mb-2.5">Verified Outcomes</span>
+          <h2 className="font-['Inter'] editorial-heading text-2xl sm:text-4xl lg:text-[44px] font-bold text-[var(--color-text)]">
+            Proven returns. <span className="editorial-em">By the numbers.</span>
           </h2>
         </div>
 

@@ -157,12 +157,12 @@ export default function Footer() {
         </div>
       </footer>
 
-      {/* Floating Back-to-Top Utility (Kalam bottom-right floating circle) */}
+      {/* Floating Back-to-Top Utility (Desktop/tablet only so it never overlaps mobile sticky bar or card headings) */}
       <button
         type="button"
         onClick={scrollToTop}
         aria-label="Scroll back to top"
-        className={`fixed right-5 bottom-20 md:bottom-6 z-40 w-11 h-11 rounded-full bg-[var(--color-card-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)] text-[var(--color-text)] hover:text-[var(--color-accent)] shadow-lg flex items-center justify-center transition-all duration-300 cursor-pointer ${
+        className={`hidden md:flex fixed right-6 bottom-6 z-40 w-10 h-10 rounded-full bg-[var(--color-card-surface)] border border-[var(--color-border)] hover:border-[var(--color-accent)] text-[var(--color-text)] hover:text-[var(--color-accent)] shadow-lg items-center justify-center transition-all duration-300 cursor-pointer ${
           showTop ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-3 pointer-events-none"
         }`}
       >

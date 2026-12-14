@@ -137,17 +137,17 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-24"
+      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-20"
     >
       {/* Header */}
       <ScrollReveal className="editorial-section-header flex flex-col min-[960px]:flex-row min-[960px]:items-end justify-between gap-4">
         <div>
-          <span className="editorial-eyebrow mb-3">Services &amp; Capabilities</span>
-          <h2 className="font-['Inter'] editorial-heading text-3xl sm:text-5xl font-extrabold text-[var(--color-text)]">
-            GROWTH ENGINES. <span className="editorial-em">BUILT TO SCALE.</span>
+          <span className="editorial-eyebrow mb-2.5">Services &amp; Capabilities</span>
+          <h2 className="font-['Inter'] editorial-heading text-2xl sm:text-4xl lg:text-[44px] font-bold text-[var(--color-text)]">
+            Growth engines. <span className="editorial-em">Built to scale.</span>
           </h2>
         </div>
-        <p className="font-['Inter'] text-sm sm:text-base text-[var(--color-text-secondary)] max-w-md">
+        <p className="font-['Inter'] text-sm text-[var(--color-text-secondary)] max-w-md">
           Empirical paid acquisition, consumer psychology, and automated AI workflows.
         </p>
       </ScrollReveal>
@@ -248,24 +248,24 @@ export default function Services() {
         </ScrollReveal>
       </div>
 
-      {/* Compact Rate Card Callout Banner */}
-      <ScrollReveal stagger={4} className="mb-12 sm:mb-16">
-        <PulseCard highlight className="p-5 sm:p-8 flex flex-col min-[960px]:flex-row items-center justify-between gap-4 sm:gap-5">
+      {/* Compact Rate Card Callout Banner (Calm 1px border instead of glowing frame) */}
+      <ScrollReveal stagger={4} className="mb-12 sm:mb-14">
+        <PulseCard className="p-5 sm:p-7 flex flex-col min-[960px]:flex-row items-center justify-between gap-4 sm:gap-5">
           <div className="text-center min-[960px]:text-left">
             <span className="font-mono text-[10px] font-bold text-[var(--color-accent)] uppercase tracking-widest flex items-center gap-1.5 justify-center min-[960px]:justify-start mb-1">
               <Sparkles className="w-3 h-3" /> Official Rate Card
             </span>
-            <h4 className="font-['Inter'] text-lg sm:text-xl font-extrabold text-[var(--color-text)]">
+            <h4 className="font-['Inter'] text-base sm:text-lg font-bold text-[var(--color-text)]">
               Transparent Retainers &amp; 10% Token Deposit Checkout
             </h4>
           </div>
           <a
             href="/pricing"
-            className="w-full sm:w-auto shrink-0 inline-flex items-center justify-between sm:justify-center gap-3 pl-6 pr-2 py-2 rounded-full font-['Inter'] text-sm font-bold text-[var(--color-bg)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] active:scale-95 transition-all shadow-[0_4px_16px_var(--color-accent-glow)] group"
+            className="w-full sm:w-auto shrink-0 inline-flex items-center justify-between sm:justify-center gap-3 pl-5 pr-2 py-2 rounded-full font-['Inter'] text-xs sm:text-sm font-bold text-[var(--color-bg)] bg-[var(--color-accent)] hover:bg-[var(--color-accent-hover)] active:scale-95 transition-all group"
           >
             <span>View Pricing &amp; Packages</span>
-            <span className="w-8 h-8 rounded-full bg-[var(--color-bg)] text-[var(--color-accent)] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
-              <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+            <span className="w-7 h-7 rounded-full bg-[var(--color-bg)] text-[var(--color-accent)] flex items-center justify-center transition-transform group-hover:translate-x-0.5 shrink-0">
+              <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
             </span>
           </a>
         </PulseCard>
@@ -273,11 +273,11 @@ export default function Services() {
 
       {/* Horizontal "How It Works" 4-Stage Pipeline */}
       <div ref={lineSectionRef}>
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 sm:mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div>
             <span className="editorial-eyebrow mb-2">How It Works</span>
-            <h3 className="font-['Inter'] editorial-heading text-2xl sm:text-3xl font-extrabold text-[var(--color-text)]">
-              THE 4-STAGE <span className="editorial-em">AI SYSTEM</span>
+            <h3 className="font-['Inter'] editorial-heading text-xl sm:text-3xl font-bold text-[var(--color-text)]">
+              The 4-stage <span className="editorial-em">AI system</span>
             </h3>
           </div>
           <button

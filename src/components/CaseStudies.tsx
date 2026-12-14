@@ -98,24 +98,24 @@ export default function CaseStudies() {
   return (
     <section
       id="case-studies"
-      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-24"
+      className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16 lg:py-20"
     >
-      <ScrollReveal className="editorial-section-header flex flex-col min-[960px]:flex-row min-[960px]:items-end justify-between gap-4">
+      <ScrollReveal className="editorial-section-header flex flex-col min-[1080px]:flex-row min-[1080px]:items-end justify-between gap-4">
         <div>
-          <span className="editorial-eyebrow mb-3">Case Studies</span>
-          <h2 className="font-['Inter'] editorial-heading text-3xl sm:text-5xl font-extrabold text-[var(--color-text)]">
-            SELECTED WORK. <span className="editorial-em">VERIFIED IMPACT.</span>
+          <span className="editorial-eyebrow mb-2.5">Case Studies</span>
+          <h2 className="font-['Inter'] editorial-heading text-2xl sm:text-4xl lg:text-[44px] font-bold text-[var(--color-text)]">
+            Selected work. <span className="editorial-em">Verified impact.</span>
           </h2>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 shrink-0 max-w-full">
           {CASE_STUDIES.map((study, idx) => (
             <button
               key={study.id}
               onClick={() => setActiveTab(idx)}
-              className={`px-4 py-2 rounded-full font-['Inter'] text-xs font-bold transition-all border cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full font-['Inter'] text-xs font-bold transition-all border cursor-pointer ${
                 activeTab === idx
-                  ? "bg-[var(--color-accent)] text-[var(--color-bg)] border-[var(--color-accent)] shadow-[0_4px_16px_var(--color-accent-glow)]"
+                  ? "bg-[var(--color-accent)] text-[var(--color-bg)] border-[var(--color-accent)] shadow-[0_4px_14px_var(--color-accent-glow)]"
                   : "bg-[var(--color-card-surface)] text-[var(--color-text-secondary)] border-[var(--color-border)] hover:border-[var(--color-accent-border-40)] hover:text-[var(--color-text)]"
               }`}
             >

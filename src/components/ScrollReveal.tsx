@@ -10,56 +10,71 @@ interface ScrollRevealProps {
 }
 
 /**
- * ScrollReveal: IntersectionObserver scroll reveal
- * - Fade up 24px, 0.8s, 80ms stagger
- * - Animate only transform and opacity
- * - Respects prefers-reduced-motion by rendering final state immediately
+ * ScrollReveal: Safe IntersectionObserver scroll reveal
+ * - Never leaves elements stuck invisible: immediately reveals elements in/near viewport
+ *   on mount or fast scroll, plus triggers before entering viewport (rootMargin: 120px)
+ * - Animates only transform and opacity, respecting prefers-reduced-motion
  */
 export default function ScrollReveal({
   children,
   className = "",
   stagger,
-  threshold = 0.1,
+  threshold = 0.01,
 }: ScrollRevealProps) {
   const elementRef = useRef<HTMLDivElement>(null);
   const [isRevealed, setIsRevealed] = useState(false);
 
   useEffect(() => {
-    // Check prefers-reduced-motion
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (typeof window === "undefined") return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setIsRevealed(true);
       return;
     }
 
+    const currentEl = elementRef.current;
+    if (!currentEl) return;
+
+    // Immediate viewport check so already-visible or fast-scrolled elements show at once
+    const checkPosition = () => {
+      const rect = currentEl.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 120) {
+        setIsRevealed(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkPosition()) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 120) {
             setIsRevealed(true);
-            if (elementRef.current) {
-              observer.unobserve(elementRef.current);
-            }
+            observer.unobserve(currentEl);
           }
         });
       },
       {
         threshold,
-        rootMargin: "0px 0px -40px 0px",
+        rootMargin: "120px 0px 120px 0px",
       }
     );
 
-    const currentEl = elementRef.current;
-    if (currentEl) {
-      observer.observe(currentEl);
-    }
+    observer.observe(currentEl);
+
+    const onScrollFallback = () => {
+      if (checkPosition()) {
+        observer.unobserve(currentEl);
+        window.removeEventListener("scroll", onScrollFallback);
+      }
+    };
+    window.addEventListener("scroll", onScrollFallback, { passive: true });
 
     return () => {
-      if (currentEl) {
-        observer.unobserve(currentEl);
-      }
+      observer.unobserve(currentEl);
+      window.removeEventListener("scroll", onScrollFallback);
     };
   }, [threshold]);
 
